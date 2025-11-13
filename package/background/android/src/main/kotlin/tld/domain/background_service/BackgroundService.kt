@@ -52,7 +52,7 @@ class BackgroundService : Service() {
             val service = isServiceRunning
             fun log(message: String) {
                 Log.d(TAG, "[healthCheck] $message")
-                showToast(context, message)
+                // showToast(context, message)
             }
             return if (isExecutingDart && service) {
                 log("Background service is running")
@@ -171,7 +171,7 @@ class BackgroundService : Service() {
             ACTION_START_FOREGROUND_SERVICE -> {
                 initService(intent)
                 Log.d(TAG, String.format("[onStartCommand] Background service is started."))
-                Toast.makeText(applicationContext, "Background service is started.", Toast.LENGTH_LONG).show()
+                // Toast.makeText(applicationContext, "Background service is started.", Toast.LENGTH_LONG).show()
                 return START_STICKY // START_NOT_STICKY
             }
             // For stop foreground service
@@ -185,7 +185,7 @@ class BackgroundService : Service() {
                 stopSelf()
 
                 Log.d(TAG, String.format("[onStartCommand] Background service is stopped."))
-                Toast.makeText(applicationContext, "Background service is stopped.", Toast.LENGTH_LONG).show()
+                // Toast.makeText(applicationContext, "Background service is stopped.", Toast.LENGTH_LONG).show()
             }
             else -> {
                 Log.d(TAG, String.format("[onStartCommand] Unknown action: %s", action))
@@ -219,9 +219,10 @@ class BackgroundService : Service() {
     private fun initService(intent: Intent) {
         Log.d(TAG, String.format("[initService] Initialize background service"))
         if (isExecutingDart) {
-            val exception = Exception("BackgroundService already running!")
-            Log.e(TAG, "[initService] BackgroundService already running!", exception)
-            throw exception
+            // val exception = Exception("BackgroundService already running!")
+            // Log.e(TAG, "[initService] BackgroundService already running!", exception)
+            // throw exception
+            Log.e(TAG, "[initService] BackgroundService already running!")
         }
         try {
             intent.let {
@@ -244,7 +245,6 @@ class BackgroundService : Service() {
                     .setContentTitle(it.getStringExtra("ContentTitle") ?: "Background service enabled")
                     .setContentText(it.getStringExtra("ContentText") ?: "Background service has been enabled")
                     .setSmallIcon(R.drawable.ic_background) // android.R.drawable.ic_dialog_info
-                    .setColor(Color.GREEN)
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setChannelId(NOTIFICATION_CHANNEL_ID)
                     .setAutoCancel(false) // Remove notification on click
@@ -333,11 +333,12 @@ class BackgroundService : Service() {
     private fun startDartIsolate(callbackLibraryPath: String, callbackName: String) {
         try {
             if (isExecutingDart) {
-                val exception = AssertionError(
-                    "BackgroundService already running!"
-                )
-                Log.e(TAG, "[startDartIsolate] BackgroundService already running!", exception)
-                throw exception
+                // val exception = AssertionError(
+                //     "BackgroundService already running!"
+                // )
+                // Log.e(TAG, "[startDartIsolate] BackgroundService already running!", exception)
+                // throw exception
+                Log.e(TAG, "[startDartIsolate] BackgroundService already running!")
             }
             Log.d(TAG, "[startDartIsolate] Starting flutter engine for background service")
 

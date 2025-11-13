@@ -13,7 +13,7 @@ void main() => runZonedGuarded<void>(
         /* Your code goes here... */
         for (var i = 0;; i = (i + 1) % 100) {
           await Future<void>.delayed(const Duration(seconds: 1));
-          developer.log('Hello from background #$i', name: 'background');
+          // developer.log('Background process is running');
           /* if (i == 10) {
             developer.log('Let\' suicide!', name: 'background');
             BackgroundService.instance.close();
